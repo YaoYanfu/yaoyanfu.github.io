@@ -1,6 +1,29 @@
 // Shared by the homepage and /research. Add only confirmed, public outputs.
 const research = [
   {
+    id: 'world-models-other-agents',
+    status: 'exploratory',
+    title: {
+      zh: '交互环境中的世界模型与规划',
+      en: 'World Models for Planning in Interactive Environments',
+    },
+    description: {
+      zh: '如果环境里的另一个智能体会对自己的行为作出反应，单独预测它的行为能否改善规划？这项早期探索在二维仿真中比较联合预测与分别预测，并考察另一智能体的反应方式如何影响两者的表现。',
+      en: 'When another agent reacts to our behavior, does predicting its behavior separately improve planning? This early-stage study uses a 2D simulation to compare joint and separate prediction and examine how the other agent’s response affects planning performance.',
+    },
+    focus: [
+      {zh: '在相同的训练数据与观测输入下，比较联合预测和分别预测。', en: 'Compare joint and separate prediction with the same training data and observations.'},
+      {zh: '比较另一智能体静止、巡逻、追逐和切换行为时的规划表现。', en: 'Evaluate planning when the other agent stays still, patrols, pursues, or switches behaviors.'},
+    ],
+    tags: ['World Models', 'Planning', 'Multi-Agent Systems'],
+    links: [
+      {
+        label: {zh: '公开仿真环境', en: 'Public Simulation Environment'},
+        href: 'https://github.com/Open-Superintelligence-Lab/world-models-other-agents',
+      },
+    ],
+  },
+  {
     id: '3dgs-arap',
     status: 'ongoing',
     title: {
@@ -8,8 +31,8 @@ const research = [
       en: 'Geometry-Constrained Deformation of 3D Gaussian Representations',
     },
     description: {
-      zh: '探索将 As-Rigid-As-Possible（ARAP）约束用于 3D Gaussian 表示的变形，关注变形过程中的局部几何一致性。',
-      en: 'Exploring As-Rigid-As-Possible (ARAP) constraints for deforming 3D Gaussian representations, with a focus on local geometric consistency during deformation.',
+      zh: '探索如何对 3D Gaussian 表示施加 As-Rigid-As-Possible（ARAP）约束，在整体形状发生变化时保持局部几何，并观察面部变形中的缝隙等问题。',
+      en: 'Exploring how As-Rigid-As-Possible (ARAP) constraints can preserve local geometry as the overall shape of a 3D Gaussian representation changes, with attention to artifacts such as gaps during facial deformation.',
     },
     focus: [
       {zh: '3D Gaussian 场景的几何表示与变形。', en: 'Geometric representations and deformation of 3D Gaussian scenes.'},

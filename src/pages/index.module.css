@@ -235,6 +235,10 @@
   margin: 0;
 }
 
+.aboutWriting {
+  margin-top: 0.65rem;
+}
+
 /* ── Experience ── */
 
 .experienceList {
@@ -394,6 +398,11 @@
 }
 
 /* ── Current research ── */
+
+.researchList {
+  display: grid;
+  gap: 0.85rem;
+}
 
 .researchCard {
   padding: 1.35rem;

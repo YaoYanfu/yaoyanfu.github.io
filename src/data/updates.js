@@ -1,6 +1,14 @@
 // Dates record an update or event, not inferred project start dates.
 const updates = [
   {
+    id: 'world-models-2026-12',
+    date: '2026-12-01',
+    text: {
+      zh: '研究近况：开始探索在交互环境中单独预测另一智能体的行为，是否能改善世界模型的规划表现。',
+      en: 'Research update: exploring whether predicting another agent’s behavior separately improves world-model planning in interactive environments.',
+    },
+  },
+  {
     id: 'current-work-2026-10',
     date: '2026-10-15',
     text: {

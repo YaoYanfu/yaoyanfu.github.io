@@ -157,7 +157,6 @@ export default function Home() {
   }, [t]);
 
   const selectedProjects = projects.filter((project) => project.featured);
-  const currentResearch = research[0];
 
   return (
     <Layout title="Yves Yao" description={t('home.description')}>
@@ -174,21 +173,26 @@ export default function Home() {
           <section className={styles.section} id="about">
             <h2 className={styles.sectionTitle} data-marginalia="己">{t('home.about.title')}</h2>
             <p className={styles.bodyText}>{t('home.about.body')}</p>
+            <Link className={`${styles.viewAll} ${styles.aboutWriting}`} to="/blog/GPLA">{t('home.about.writing')}</Link>
             <div className={styles.statusWrap}><StatusPanel t={t} /></div>
           </section>
 
           {/* 2. Current research */}
           <section className={styles.section} id="research">
             <h2 className={`${styles.sectionTitle} anim-fade-up`} data-marginalia="研">{t('home.research.title')}</h2>
-            <article className={`${styles.researchCard} anim-fade-up anim-d1`}>
-              <span className={styles.researchStatus}>{t(`research.status.${currentResearch.status}`)}</span>
-              <h3 className={styles.researchName}>{currentResearch.title[lang]}</h3>
-              <p className={styles.bodyText}>{currentResearch.description[lang]}</p>
-              <ul className={styles.researchTags} aria-label={t('home.research.title')}>
-                {currentResearch.tags.map((tag) => <li key={tag}>{tag}</li>)}
-              </ul>
-              <Link className={styles.viewAll} to={`/research#${currentResearch.id}`}>{t('home.research.viewAll')} →</Link>
-            </article>
+            <div className={styles.researchList}>
+              {research.map((item, i) => (
+                <article className={`${styles.researchCard} anim-fade-up anim-d${i + 1}`} key={item.id}>
+                  <span className={styles.researchStatus}>{t(`research.status.${item.status}`)}</span>
+                  <h3 className={styles.researchName}>{item.title[lang]}</h3>
+                  <p className={styles.bodyText}>{item.description[lang]}</p>
+                  <ul className={styles.researchTags} aria-label={t('home.research.title')}>
+                    {item.tags.map((tag) => <li key={tag}>{tag}</li>)}
+                  </ul>
+                  <Link className={styles.viewAll} to={`/research#${item.id}`}>{t('home.research.viewAll')}</Link>
+                </article>
+              ))}
+            </div>
           </section>
 
           {/* 3. Projects */}
