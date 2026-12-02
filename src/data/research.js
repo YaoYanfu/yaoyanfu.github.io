@@ -1,46 +1,45 @@
-// Shared by the homepage and /research. Add only confirmed, public outputs.
+// Shared by the homepage, /research, and the public previews on /project.
 const research = [
   {
     id: 'world-models-other-agents',
     status: 'exploratory',
     title: {
-      zh: '交互环境中的世界模型与规划',
-      en: 'World Models for Planning in Interactive Environments',
+      zh: 'SHIFTLINE · 交互环境中的世界模型与规划',
+      en: 'SHIFTLINE · World Models for Interactive Planning',
     },
     description: {
-      zh: '如果环境里的另一个智能体会对自己的行为作出反应，单独预测它的行为能否改善规划？这项早期探索在二维仿真中比较联合预测与分别预测，并考察另一智能体的反应方式如何影响两者的表现。',
-      en: 'When another agent reacts to our behavior, does predicting its behavior separately improve planning? This early-stage study uses a 2D simulation to compare joint and separate prediction and examine how the other agent’s response affects planning performance.',
+      zh: '在二维交互仿真中探索世界模型与智能体规划。',
+      en: 'Exploring world models and agent planning in a 2D interactive simulation.',
     },
-    focus: [
-      {zh: '在相同的训练数据与观测输入下，比较联合预测和分别预测。', en: 'Compare joint and separate prediction with the same training data and observations.'},
-      {zh: '比较另一智能体静止、巡逻、追逐和切换行为时的规划表现。', en: 'Evaluate planning when the other agent stays still, patrols, pursues, or switches behaviors.'},
-    ],
     tags: ['World Models', 'Planning', 'Multi-Agent Systems'],
-    links: [
-      {
-        label: {zh: '公开仿真环境', en: 'Public Simulation Environment'},
-        href: 'https://github.com/Open-Superintelligence-Lab/world-models-other-agents',
-      },
-    ],
+    preview: {
+      image: 'shiftline-chase-scene.png',
+      width: 510,
+      height: 236,
+      alt: {zh: '二维场景中两个智能体的轨迹和目标点', en: 'Two agent trajectories and a goal marker in a 2D arena'},
+      caption: {zh: '二维追逐仿真场景', en: '2D chase simulation scene'},
+    },
   },
   {
     id: '3dgs-arap',
     status: 'ongoing',
     title: {
-      zh: '3D Gaussian 表示的几何约束变形',
-      en: 'Geometry-Constrained Deformation of 3D Gaussian Representations',
+      zh: '3DGS · 几何约束变形',
+      en: '3DGS · Geometry-Constrained Deformation',
     },
     description: {
-      zh: '探索如何对 3D Gaussian 表示施加 As-Rigid-As-Possible（ARAP）约束，在整体形状发生变化时保持局部几何，并观察面部变形中的缝隙等问题。',
-      en: 'Exploring how As-Rigid-As-Possible (ARAP) constraints can preserve local geometry as the overall shape of a 3D Gaussian representation changes, with attention to artifacts such as gaps during facial deformation.',
+      zh: '研究 3D Gaussian 表示的形变与局部几何保持。',
+      en: 'Studying deformation and local shape preservation in 3D Gaussian representations.',
     },
-    focus: [
-      {zh: '3D Gaussian 场景的几何表示与变形。', en: 'Geometric representations and deformation of 3D Gaussian scenes.'},
-      {zh: 'ARAP 约束与局部形状保持。', en: 'ARAP constraints and local shape preservation.'},
-      {zh: '场景变形过程中的几何一致性。', en: 'Geometric consistency during scene deformation.'},
-    ],
     tags: ['3D Gaussian Splatting', 'ARAP', 'Geometry'],
-    links: [],
+    preview: {
+      image: '3dgs-arm-raise-comparison.jpg',
+      width: 604,
+      height: 300,
+      alt: {zh: '同一蓝衣人物的两张渲染图，左图右臂自然下垂，右图右臂向外抬起', en: 'The same person in blue with his right arm at his side on the left and lifted outward on the right'},
+      caption: {zh: '人物抬臂对比', en: 'Arm-raise comparison'},
+      credit: {zh: '左：拖动前。右：抬臂后（3DGS-Drag 原论文演示）。', en: 'Left: before editing. Right: arm raised (3DGS-Drag paper demo).'},
+    },
   },
 ];
 

@@ -1,16 +1,22 @@
 import {useEffect} from 'react';
 import Layout from '@theme/Layout';
 import {useLocation} from '@docusaurus/router';
+import useBaseUrl from '@docusaurus/useBaseUrl';
 import useBrokenLinks from '@docusaurus/useBrokenLinks';
 import {useLanguage, useTranslation} from '@site/src/context/LanguageContext';
 import projects from '../data/projects';
+import research from '../data/research';
 import styles from './project.module.css';
+
+const researchPreviews = research.filter((item) => item.preview);
 
 export default function Project() {
   const t = useTranslation();
   const {lang} = useLanguage();
   const {hash} = useLocation();
   const {collectAnchor} = useBrokenLinks();
+  const researchMediaPath = useBaseUrl('/img/research/');
+  researchPreviews.forEach((item) => collectAnchor(item.id));
   projects.forEach((project) => collectAnchor(project.id));
 
   // Homepage detail links open their target card, including on direct loads.
@@ -36,6 +42,21 @@ export default function Project() {
           <h1 className={styles.title}>{t('project.title')}</h1>
           <p className={styles.subtitle}>{t('project.subtitle')}</p>
         </header>
+        <section className={`${styles.grid} ${styles.researchGrid}`} aria-label={t('project.researchPreviews')}>
+          {researchPreviews.map(({id, status, title, description, preview}) => (
+            <article key={id} id={id} className={styles.card}>
+              <figure className={styles.preview}>
+                <img src={researchMediaPath + preview.image} alt={preview.alt[lang]} width={preview.width} height={preview.height} />
+                <figcaption>{preview.caption[lang]}{preview.credit && ` · ${preview.credit[lang]}`}</figcaption>
+              </figure>
+              <div className={styles.researchSummary}>
+                <span className={styles.category}>{t(`research.status.${status}`)}</span>
+                <h2 className={styles.cardTitle}>{title[lang]}</h2>
+                <p className={styles.cardDesc}>{description[lang]}</p>
+              </div>
+            </article>
+          ))}
+        </section>
         <div className={styles.grid}>
           {projects.map((p) => (
             <details key={p.id} id={p.id} className={styles.card}>

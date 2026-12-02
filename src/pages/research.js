@@ -1,7 +1,7 @@
 import Layout from '@theme/Layout';
-import useBrokenLinks from '@docusaurus/useBrokenLinks';
+import ResearchCards from '@site/src/components/ResearchCards';
 import {useLanguage, useTranslation} from '@site/src/context/LanguageContext';
-import research, {publications} from '@site/src/data/research';
+import {publications} from '@site/src/data/research';
 import styles from './research.module.css';
 
 function ResearchLinks({links, lang}) {
@@ -15,8 +15,6 @@ function ResearchLinks({links, lang}) {
 export default function Research() {
   const t = useTranslation();
   const {lang} = useLanguage();
-  const {collectAnchor} = useBrokenLinks();
-  research.forEach((item) => collectAnchor(item.id));
 
   return (
     <Layout title={t('research.title')} description={t('research.subtitle')}>
@@ -25,19 +23,12 @@ export default function Research() {
           <h1 className={styles.title}>{t('research.title')}</h1>
           <p className={styles.subtitle}>{t('research.subtitle')}</p>
         </header>
-        <section className={styles.section}>
+        <section>
           <h2 className={styles.sectionTitle}>{t('research.current')}</h2>
-          {research.map((item) => (
-            <article key={item.id} id={item.id} className={styles.researchCard}>
-              <span className={styles.status}>{t(`research.status.${item.status}`)}</span>
-              <h3 className={styles.researchTitle}>{item.title[lang]}</h3>
-              <p className={styles.description}>{item.description[lang]}</p>
-              <h4 className={styles.focusTitle}>{t('research.focus')}</h4>
-              <ul className={styles.focusList}>{item.focus.map((focus, index) => <li key={index}>{focus[lang]}</li>)}</ul>
-              <ul className={styles.tags}>{item.tags.map((tag) => <li key={tag}>{tag}</li>)}</ul>
-              {item.links.length > 0 && <ResearchLinks links={item.links} lang={lang} />}
-            </article>
-          ))}
+          <ResearchCards
+            getLink={({id, preview}) => preview ? `/project#${id}` : null}
+            linkLabel={t('research.preview')}
+          />
         </section>
         <section className={styles.outputs}>
           <h2 className={styles.sectionTitle}>{t('research.outputs.title')}</h2>

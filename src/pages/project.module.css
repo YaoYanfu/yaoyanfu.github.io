@@ -34,6 +34,38 @@
   align-items: start;
 }
 
+.researchGrid {
+  align-items: stretch;
+  margin-bottom: 1.5rem;
+}
+
+.preview {
+  margin: 0;
+}
+
+.preview img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 2;
+  object-fit: contain;
+  background: var(--accent-subtle);
+}
+
+.preview figcaption {
+  padding: 0.65rem 1rem 0;
+  font-size: 0.8rem;
+  color: var(--site-text-muted);
+}
+
+.researchSummary {
+  padding: 1rem;
+}
+
+.researchSummary .cardDesc {
+  margin-bottom: 0;
+}
+
 /* ── Card (solid) ── */
 .card {
   background: var(--card-bg);
@@ -97,11 +129,11 @@
   margin: 0 0 0.65rem;
 }
 
-.card:hover .cardTitle {
+.cardSummary:hover .cardTitle {
   color: var(--accent-text);
 }
 
-.card:hover .cardDesc {
+.cardSummary:hover .cardDesc {
   color: var(--site-text-primary);
 }
 

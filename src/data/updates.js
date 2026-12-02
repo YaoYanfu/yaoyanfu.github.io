@@ -4,8 +4,8 @@ const updates = [
     id: 'world-models-2026-12',
     date: '2026-12-01',
     text: {
-      zh: '研究近况：开始探索在交互环境中单独预测另一智能体的行为，是否能改善世界模型的规划表现。',
-      en: 'Research update: exploring whether predicting another agent’s behavior separately improves world-model planning in interactive environments.',
+      zh: '研究近况：开始在二维交互仿真中探索世界模型与智能体规划。',
+      en: 'Research update: exploring world models and agent planning in a 2D interactive simulation.',
     },
   },
   {

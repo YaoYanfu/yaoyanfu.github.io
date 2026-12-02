@@ -165,19 +165,6 @@ const projects = [
     demo: 'https://yaoyanfu.github.io',
     status: 'Active',
   },
-  {
-    id: 'xuezaixidian-signin',
-    title: {zh: '学在西电签到工具', en: 'XueZaiXidian Sign-in Tool'},
-    category: {zh: '自动化工具', en: 'Automation'},
-    description: {
-      zh: '超星学习通签到脚本，通过 HTTP 客户端支持位置签到与二维码签到。',
-      en: 'An HTTP-client-based sign-in script for Chaoxing Learning, supporting location and QR-code check-ins.',
-    },
-    tags: ['Node.js', 'Automation', 'Reverse Engineering'],
-    github: 'https://github.com/YaoYanfu/xuezaixidian-signin',
-    demo: null,
-    status: 'Active',
-  },
 ];
 
 export default projects;
