@@ -16,6 +16,17 @@
   top: calc(var(--ifm-navbar-height) + 2rem);
   max-height: calc(100vh - (var(--ifm-navbar-height) + 2rem));
   overflow-y: auto;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+}
+
+.navDesktop .section:not(:last-child) {
+  margin-bottom: 1.25rem;
+}
+
+.navDesktop .postItem,
+.navDesktop .columnItem {
+  margin-top: 0.45rem;
 }
 
 /* 手机：渲染在导航栏二级菜单面板里，不需要 sticky */

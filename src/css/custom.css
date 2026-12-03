@@ -312,6 +312,46 @@ pre {
   background: var(--accent-subtle);
 }
 
+/* BlogLayout uses a 3 / 7 / 2 grid by default. Give the reading column the
+   space left after allocating compact widths to archive navigation and TOC. */
+@media (min-width: 997px) {
+  .blog-wrapper aside.col--3 {
+    flex: 0 0 clamp(11rem, 16vw, 14rem);
+    max-width: clamp(11rem, 16vw, 14rem);
+  }
+
+  .blog-wrapper aside.col--3 + main.col--7 {
+    flex: 1 1 0;
+    min-width: 0;
+    max-width: none;
+  }
+
+  .blog-post-page main + .col--2 {
+    flex: 0 0 clamp(10rem, 13vw, 11rem);
+    max-width: clamp(10rem, 13vw, 11rem);
+  }
+
+  .blog-post-page .table-of-contents {
+    padding: 0.2rem 0 0.2rem 0.4rem;
+  }
+
+  .blog-post-page .table-of-contents li {
+    margin: 0.25rem 0;
+  }
+
+  .blog-post-page .table-of-contents__link {
+    padding: 0.25rem 0.35rem;
+    font-size: 0.8125rem;
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+  }
+}
+
+.blog-post-page article .markdown {
+  font-size: 1.125rem;
+  line-height: 1.7;
+}
+
 /* ── Markdown Typography ── */
 article strong,
 .markdown strong {
