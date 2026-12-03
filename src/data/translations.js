@@ -151,7 +151,7 @@ const t = {
     'research.preview': '查看项目展示',
     'research.outputs.title': '论文与研究资料',
     'research.outputs.note': '后续将在这里更新论文、实验结果与研究资料。',
-    'home.projects.title': '精选项目',
+    'home.projects.title': '项目',
     'home.projects.viewAll': '查看全部项目',
     'home.projects.details': '项目详情',
     'home.awards.title': '获奖',
