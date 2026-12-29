@@ -4,6 +4,8 @@
 // There are various equivalent ways to declare your Docusaurus config.
 // See: https://docusaurus.io/docs/api/docusaurus-config
 
+import remarkMath from 'remark-math';
+import rehypeKatex from 'rehype-katex';
 import {themes as prismThemes} from 'prism-react-renderer';
 
 // This runs in Node.js - Don't use client-side code here (browser APIs, JSX...)
@@ -65,6 +67,8 @@ const config = {
       {
         docs: false,
         blog: {
+          remarkPlugins: [remarkMath],
+          rehypePlugins: [rehypeKatex],
           showReadingTime: true,
           // 侧边栏由 blog-nav-plugin + src/theme/BlogSidebar 接管，这里放开数据范围，
           // 避免框架自带的「最近 N 篇」限制漏掉分类内容；展示数量由前端控制。
@@ -78,7 +82,7 @@ const config = {
           onUntruncatedBlogPosts: 'warn',
         },
         theme: {
-          customCss: './src/css/custom.css',
+          customCss: [require.resolve('katex/dist/katex.min.css'), './src/css/custom.css'],
         },
       },
     ],
