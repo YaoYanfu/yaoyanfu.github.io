@@ -22,7 +22,7 @@ function IconZhihu() { return (<svg viewBox="0 0 24 24" fill="currentColor" aria
 function IconX() { return (<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>); }
 
 const contacts = [
-  { label: 'Email',   href: 'mailto:yvesyao0209@foxmail.com',                    Icon: IconEmail },
+  { label: 'Email',   href: 'mailto:yanfuyao11@gmail.com',                       Icon: IconEmail },
   { label: 'GitHub',  href: 'https://github.com/YaoYanfu',                Icon: IconGitHub },
   { label: 'Bilibili',     href: 'https://space.bilibili.com/286154288',       Icon: IconBilibili },
   { label: 'Zhihu',    href: 'https://www.zhihu.com/people/bxel8l',         Icon: IconZhihu },
